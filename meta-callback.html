@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Conectando · Publicador de videos</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <h1>Conectando…</h1>
+  <p class="entrada">Esta página solo devuelve la autorización de Facebook al programa que se está ejecutando en tu propia computadora. No guarda ni envía datos a ningún otro lugar.</p>
+  <p id="aviso"></p>
+</main>
+<script>
+  // Solo reenvía a la computadora local (127.0.0.1 / localhost), nunca a otro sitio.
+  var q = window.location.search;
+  if (/[?&](code|error)=/.test(q)) {
+    window.location.replace("http://localhost:53682/callback/" + q);
+  } else {
+    document.getElementById("aviso").textContent = "No llegó ninguna autorización. Vuelve al programa y repite.";
+  }
+</script>
+</body>
+</html>
